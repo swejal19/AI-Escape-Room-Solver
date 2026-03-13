@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Escape Room Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Escape Room Solver</h1>
+            <p class="subtitle">A* Search Algorithm with Manhattan Distance Heuristic</p>
+        </header>
+
+        <main>
+            <section class="controls">
+                <button id="solveBtn" class="btn btn-primary">Solve Escape Room</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                <button id="randomBtn" class="btn btn-secondary">Random Maze</button>
+            </section>
+
+            <section class="grid-container">
+                <div id="grid" class="grid"></div>
+            </section>
+
+            <section class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">Status</span>
+                    <span id="status" class="stat-value">Ready</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Path Length</span>
+                    <span id="pathLength" class="stat-value">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Nodes Explored</span>
+                    <span id="nodesExplored" class="stat-value">-</span>
+                </div>
+            </section>
+
+            <section class="legend">
+                <h3>Legend</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="cell start"></div>
+                        <span>Start</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="cell exit"></div>
+                        <span>Exit</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="cell key"></div>
+                        <span>Key</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="cell door"></div>
+                        <span>Door</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="cell wall"></div>
+                        <span>Wall</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="cell empty"></div>
+                        <span>Path</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="cell agent"></div>
+                        <span>Agent</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info">
+                <h3>How It Works</h3>
+                <p>
+                    This AI uses the <strong>A* Search Algorithm</strong> to find the optimal path
+                    from the start (S) to the exit (E). The algorithm uses
+                    <strong>Manhattan Distance</strong> as the heuristic function:
+                </p>
+                <p class="formula">f(n) = g(n) + h(n)</p>
+                <p>Where g(n) is the cost from start, and h(n) is the estimated cost to goal.</p>
+                <p class="rules">
+                    <strong>Rules:</strong> Collect the key (K) before opening the door (D).
+                    Cannot pass through walls (#).
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>AI Mini Project - Escape Room Solver</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
